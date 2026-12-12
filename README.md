@@ -1,83 +1,33 @@
-# React + TypeScript + Vite
+# Desapego Verde
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma web para doação e troca de itens, conectando quem quer desapegar de algo com quem precisa, com busca por geolocalização.
 
-## Deploy Frontend + Backend separado
+## Sobre o projeto
 
-Quando o frontend estiver na Vercel e o backend estiver em outro host, configure a URL base da API:
+O Desapego Verde permite anunciar itens para doação ou troca e encontrar itens próximos usando a localização do usuário, incentivando o reaproveitamento e reduzindo desperdício.
 
-1. Defina `VITE_API_URL` na Vercel com o domínio público do backend.
-2. Exemplo: `VITE_API_URL=https://api.seu-dominio.com`
-3. Em desenvolvimento local, `VITE_API_URL` pode ficar vazio para usar o proxy `/api` do Vite.
+## Funcionalidades
 
-Arquivo de referência: `.env.example`.
+- Cadastro e listagem de itens para doação e troca
+- Busca com geolocalização para encontrar itens próximos
+- Interface responsiva
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React com Vite
+- JavaScript
+- Prisma e banco de dados relacional
+- Deploy na Vercel
 
-## React Compiler
+## Como rodar localmente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Copie o arquivo `.env.example` para `.env` e preencha as variáveis necessárias antes de rodar.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Autor
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Lucas Aquino, desenvolvedor full stack. [LinkedIn](https://www.linkedin.com/in/lucas-aquino-01/) · [GitHub](https://github.com/LSAquino)
